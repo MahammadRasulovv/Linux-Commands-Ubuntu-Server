@@ -1,0 +1,186 @@
+1-2
+
+mahammad@mahammad:~$ mkdir linux_test
+mahammad@mahammad:~$ cd linux_test
+mahammad@mahammad:~/linux_test$ mkdir raw processed logs
+mahammad@mahammad:~/linux_test$ nano raw/employees.csv
+mahammad@mahammad:~/linux_test$ ls -l
+total 12
+drwxrwxr-x 2 mahammad mahammad 4096 Aug  7 17:57 logs
+drwxrwxr-x 2 mahammad mahammad 4096 Aug  7 17:57 processed
+drwxrwxr-x 2 mahammad mahammad 4096 Aug  7 17:57 raw
+mahammad@mahammad:~/linux_test$ cat raw/employees.csv
+id,name,department,salary,country
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+3,Kamran,IT,1500,Turkey
+4,Leyla,HR,800,Azerbaijan
+5,Nijat,IT,2000,Germany
+
+
+
+3
+
+mahammad@mahammad:~/linux_test/raw$ head -n 3 employees.csv; tail -n 5 employees.csv
+id,name,department,salary,country
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+3,Kamran,IT,1500,Turkey
+4,Leyla,HR,800,Azerbaijan
+5,Nijat,IT,2000,Germany
+
+
+
+4
+
+mahammad@mahammad:~/linux_test/raw$ grep "IT" employees.csv
+1,Aylin,IT,1200,Azerbaijan
+3,Kamran,IT,1500,Turkey
+5,Nijat,IT,2000,Germany
+
+
+
+5
+
+mahammad@mahammad:~/linux_test/raw$ grep -i ",Azerbaijan$" employees.csv
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+4,Leyla,HR,800,Azerbaijan
+mahammad@mahammad:~/linux_test/raw$ awk -F',' '$5 == "Azerbaijan"' employees.csv
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+4,Leyla,HR,800,Azerbaijan
+
+
+6
+
+mahammad@mahammad:~/linux_test/raw$ sed 's/Germany/DE/' employees.csv > ~/linux_test/processed/employees_clean.csv
+mahammad@mahammad:~/linux_test/raw$ cd ..
+mahammad@mahammad:~/linux_test$ cd processed
+mahammad@mahammad:~/linux_test/processed$ cat employees_clean.csv
+id,name,department,salary,country
+1,Aylin,IT,1200,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+3,Kamran,IT,1500,Turkey
+4,Leyla,HR,800,Azerbaijan
+5,Nijat,IT,2000,DE
+
+
+
+7
+
+mahammad@mahammad:~/linux_test/raw$ chmod 740 employees.csv
+
+
+8
+
+mahammad@mahammad:~/linux_test/raw$ cp -p employees.csv ~/linux_test/logs/
+
+
+9
+
+mahammad@mahammad:~/linux_test/raw$ awk 'NR>1' employees.csv | wc -l
+5
+mahammad@mahammad:~/linux_test/raw$ tail -n +2 employees.csv | wc -l
+5
+
+
+10
+
+mahammad@mahammad:~/linux_test/raw$ sort -t',' -k4 -n  employees.csv
+id,name,department,salary,country
+4,Leyla,HR,800,Azerbaijan
+2,Elvin,Finance,900,Azerbaijan
+1,Aylin,IT,1200,Azerbaijan
+3,Kamran,IT,1500,Turkey
+5,Nijat,IT,2000,Germany
+
+
+
+11
+
+mahammad@mahammad:~/linux_test/raw$ cut -d',' -f3 employees.csv | sort | uniq -c
+      1 department
+      1 Finance
+      1 HR
+      3 IT
+mahammad@mahammad:~/linux_test/raw$ awk 'NR>1 {print $3}' FS=',' employees.csv | sort | uniq -c
+      1 Finance
+      1 HR
+      3 IT
+
+
+12
+
+mahammad@mahammad:~/linux_test/raw$ awk -F',' '$4 > 1000 {print $2, $5}' employees.csv
+name country
+Aylin Azerbaijan
+Kamran Turkey
+Nijat Germany
+
+
+13
+
+mahammad@mahammad:~/linux_test/raw$ cd ..
+mahammad@mahammad:~/linux_test$ man chmod
+mahammad@mahammad:~/linux_test$ chmod -R 750 processed logs
+mahammad@mahammad:~/linux_test$ ls -l
+total 12
+drwxr-x--- 2 mahammad mahammad 4096 Aug  7 18:19 logs
+drwxr-x--- 2 mahammad mahammad 4096 Aug  7 18:15 processed
+drwxrwxr-x 2 mahammad mahammad 4096 Aug  7 17:57 raw
+
+
+14
+
+mahammad@mahammad:~/linux_test$ crontab -e
+no crontab for mahammad - using an empty one
+crontab: installing new crontab
+mahammad@mahammad:~/linux_test$ crontab -l
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+0 1 * * * wc -l linux_test/raw/employees.csv >> linux_test/logs/linecount.log
+
+
+
+15
+
+mahammad@mahammad:~/linux_test$ mv data.txt /linux_test/olmayan_qovluq/ 2>/dev/null && echo "deqiq" || echo "Fayl köçürülmədi."
+Fayl köçürülmədi.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
